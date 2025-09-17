@@ -1,0 +1,36 @@
+This project was developed using following link but depends on following  helping tutorials to fix the bugs due to versions and editors.
+
+easy example for cloud gateway
+https://blog.knoldus.com/spring-cloud-api-gateway/
+
+
+https://www.codersdesks.com/java-net-unknownhostexception-in-calling-service-using-eureka-service-discovery/
+
+****************
+The following both required as combination if spring boot version 2.7.0 and failed to register unknown host exception somthing like for CircuitBreaker
+
+<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-netflix-hystrix</artifactId>
+			<version>2.2.10.RELEASE</version>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-starter-circuitbreaker-reactor-resilience4j -->
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-circuitbreaker-reactor-resilience4j</artifactId>
+			</dependency>
+
+*****************
+-- for application.xml fall back entries and proper alignments, note : consider from 
+spring:
+  application:
+    name: gateway-service on wards only -------
+https://www.javainuse.com/spring/cloud-hystrix
+
+has to be like [fallbackUri: forward:/orderFallBack], not like [fallbackuri: forward:/orderFallBack]
+******************
+http://localhost:8989/actuator/hystrix.stream
+
+------------------------------------------------------------
+https://projectlombok.org/setup/eclipse   [this should be added help add new software -- lombok will be added to eclipse]
+------------------------------------------------------------

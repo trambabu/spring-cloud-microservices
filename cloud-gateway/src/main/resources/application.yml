@@ -1,0 +1,55 @@
+server:
+  port: 8989
+
+#eureka:
+#  instance:
+#   hostname: localhost
+#  client:
+#   register-with-eureka: true
+#   fetch-registry: true
+#   service-url:
+#    defaultZone: http://localhost:8761/eureka/
+
+# --- This above commented configuration is pulling from through cloud-config-server (bootstrap.yml) from GIT repository
+#-- bootstrap.yml file will be loaded before application.yml. so all required mandatory config information loaded by bootstrap.yml
+
+   
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      routes:
+      - id: order-service
+        uri: lb://ORDER-SERVICE/
+        predicates:
+        - Path=/order/**
+        filters: 
+        - name: CircuitBreaker
+          args:
+            name: order-service
+            fallbackUri: forward:/orderFallBack
+            
+      - id: PAYMENT-SERVICE
+        uri: lb://PAYMENT-SERVICE/
+        predicates:
+        - Path=/payment/**
+        filters: 
+        - name: CircuitBreaker
+          args:
+            name: PAYMENT-SERVICE
+            fallbackuri: forward:/productFallBack
+              
+management:
+ endpoints:
+  web:
+   exposure:
+    include: hystrix.stream
+    
+hystrix:
+ command:
+  fallbackcmd:
+   execution:
+    isolation:
+     thread:  
+      timeoutInMilliseconds: 5000 			
